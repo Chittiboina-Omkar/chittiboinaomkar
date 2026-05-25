@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Chittiboina Omkar | Senior Data Engineer | Cloud Architect</title>
+<meta name="description" content="Senior Data Engineer with 5+ years expertise in Microsoft Fabric, Azure, AWS, GCP, Databricks, Python automation across Healthcare, Insurance, Banking & FMCG."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg0:#020609;--bg1:#050d15;
+  --c0:#00e5ff;--c1:#00b4d8;--c2:#0077b6;
+  --g0:#00ff88;--g1:#00cc6a;
+  --y0:#ffd60a;
+  --w:#f0f9ff;--w2:#b0c4de;--w3:#5a7a99;
+  --card:rgba(0,229,255,0.04);
+  --border:rgba(0,229,255,0.1);
+  --border2:rgba(0,229,255,0.22);
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg0);color:var(--w);overflow-x:hidden;cursor:none;min-height:100vh}
+::selection{background:rgba(0,229,255,.22);color:var(--w)}
+
+/* CURSOR */
+#cur,#cur2{position:fixed;pointer-events:none;z-index:99999;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:10px;height:10px;background:var(--c0);box-shadow:0 0 18px var(--c0),0 0 40px rgba(0,229,255,.35);transition:width .12s,height .12s}
+#cur2{width:38px;height:38px;border:1px solid rgba(0,229,255,.45);transition:left .07s,top .07s;animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{border-color:rgba(0,229,255,.45)}50%{border-color:rgba(0,255,136,.55)}}
+body.clicking #cur{background:var(--g0);transform:translate(-50%,-50%) scale(.65)}
+
+/* CANVAS */
+#c-stars,#c-neural,#c-grid{position:fixed;inset:0;pointer-events:none}
+#c-stars{z-index:0}
+#c-neural{z-index:1;opacity:.28}
+#c-grid{z-index:2;opacity:.055}
+
+/* PROGRESS BAR */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--c0),var(--g0));z-index:99990;width:0;transition:width .1s linear}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:99995;background:var(--bg0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;transition:opacity .9s ease,visibility .9s ease}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{font-family:var(--mono);font-size:2.5rem;font-weight:700;color:var(--c0);letter-spacing:6px;text-shadow:0 0 30px rgba(0,229,255,.5);animation:glitch 2.5s ease infinite}
+@keyframes glitch{0%,88%,100%{text-shadow:0 0 30px rgba(0,229,255,.5)}89%{text-shadow:-3px 0 var(--g0),3px 0 #ff4d6d}91%{text-shadow:3px 0 var(--g0),-3px 0 #ff4d6d}93%{text-shadow:0 0 30px rgba(0,229,255,.5)}}
+.ld-track{width:300px;height:1px;background:rgba(0,229,255,.12);border-radius:1px;overflow:hidden}
+.ld-fill{height:100%;width:0;background:linear-gradient(90deg,var(--c0),var(--g0))}
+.ld-info{display:flex;justify-content:space-between;width:300px}
+.ld-pct,.ld-msg{font-family:var(--mono);font-size:.65rem;color:var(--w3);letter-spacing:1.5px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(2,6,9,.75);backdrop-filter:blur(28px) saturate(180%);border-bottom:1px solid var(--border);transition:all .3s}
+nav.scrolled{background:rgba(2,6,9,.96);border-color:var(--border2)}
+.logo{font-family:var(--mono);font-weight:500;font-size:.95rem;color:var(--w);display:flex;align-items:center;gap:.5rem;letter-spacing:.5px}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--g0);box-shadow:0 0 10px var(--g0);animation:ldotb 2s ease infinite}
+@keyframes ldotb{0%,100%{opacity:1;box-shadow:0 0 10px var(--g0)}50%{opacity:.3;box-shadow:none}}
+.nav-ul{display:flex;gap:1.8rem;list-style:none}
+.nav-ul a{font-size:.75rem;font-weight:500;color:var(--w3);text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;position:relative;padding-bottom:2px}
+.nav-ul a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--c0);transition:width .3s}
+.nav-ul a:hover,.nav-ul a.active{color:var(--c0)}
+.nav-ul a:hover::after,.nav-ul a.active::after{width:100%}
+.nav-cta{background:transparent;border:1px solid var(--c0);color:var(--c0);padding:.45rem 1.1rem;border-radius:4px;font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.nav-cta:hover{background:var(--c0);color:var(--bg0)}
+.ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:none}
+.ham span{width:22px;height:1.5px;background:var(--w3);display:block;transition:all .3s}
+
+/* SECTIONS */
+section{position:relative;z-index:10;padding:7rem 5%}
+.container{max-width:1280px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:.65rem;color:var(--c0);letter-spacing:4px;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--c0)}
+.sec-h{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.05;letter-spacing:-1.2px;color:var(--w);margin-bottom:.9rem}
+.hl{background:linear-gradient(135deg,var(--c0),var(--g0));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-sub{font-size:.93rem;color:var(--w3);line-height:1.85;max-width:560px;margin-bottom:3.2rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-22px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.on,.rvl.on,.rvr.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;display:flex;align-items:center;padding:6rem 5% 4rem;overflow:hidden}
+.horb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(120px)}
+.orb1{width:650px;height:650px;background:rgba(0,119,182,.17);top:-180px;right:-80px;animation:of1 11s ease-in-out infinite alternate}
+.orb2{width:480px;height:480px;background:rgba(0,255,136,.07);bottom:-120px;left:-40px;animation:of1 8s ease-in-out infinite alternate-reverse}
+.orb3{width:320px;height:320px;background:rgba(0,229,255,.05);top:35%;left:38%;animation:of1 13s ease-in-out infinite}
+@keyframes of1{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,-18px) scale(1.07)}}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;width:100%;max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(0,255,136,.28);background:rgba(0,255,136,.055);border-radius:100px;padding:.32rem .95rem;font-family:var(--mono);font-size:.67rem;color:var(--g0);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.6rem}
+.live{width:7px;height:7px;border-radius:50%;background:var(--g0);box-shadow:0 0 10px var(--g0);animation:lv 1.6s ease infinite}
+@keyframes lv{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.7)}70%{box-shadow:0 0 0 8px rgba(0,255,136,0)}}
+.hero-name{font-size:clamp(3rem,7vw,6rem);font-weight:700;line-height:.92;letter-spacing:-3px;color:var(--w);margin-bottom:.7rem;animation:fdup .8s .1s both}
+.hero-name .gline{display:block;background:linear-gradient(135deg,var(--c0) 0%,var(--g0) 50%,var(--c1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:gs 4s linear infinite,fdup .8s .15s both}
+@keyframes gs{0%{background-position:0%}100%{background-position:200%}}
+@keyframes fdup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-role{font-family:var(--mono);font-size:clamp(.8rem,1.4vw,.95rem);color:var(--c0);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1.4rem;min-height:1.4em;animation:fdup .8s .2s both}
+#tw{border-right:2px solid var(--c0);animation:cb .8s step-end infinite}
+@keyframes cb{0%,100%{border-color:var(--c0)}50%{border-color:transparent}}
+.hero-desc{font-size:clamp(.85rem,1.3vw,.97rem);color:var(--w2);line-height:1.85;max-width:550px;margin-bottom:2rem;animation:fdup .8s .25s both}
+.hero-desc strong{color:var(--w);font-weight:600}
+.hstats{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem;animation:fdup .8s .3s both}
+.hs{border-left:2px solid var(--c0);padding-left:.85rem}
+.hs-n{font-size:1.75rem;font-weight:700;color:var(--c0);line-height:1}
+.hs-n sup{font-size:.85rem;color:var(--g0)}
+.hs-l{font-family:var(--mono);font-size:.6rem;color:var(--w3);letter-spacing:1px;margin-top:.18rem;text-transform:uppercase}
+.hbtns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fdup .8s .35s both}
+.btn-primary{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--c0),var(--c1));color:var(--bg0);padding:.78rem 1.8rem;border-radius:6px;font-size:.85rem;font-weight:700;letter-spacing:.3px;text-decoration:none;border:none;transition:all .28s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--g0),var(--c0));opacity:0;transition:opacity .3s}
+.btn-primary:hover::before{opacity:1}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 38px rgba(0,229,255,.35)}
+.btn-primary span{position:relative}
+.btn-outline{display:inline-flex;align-items:center;gap:.45rem;background:transparent;border:1px solid var(--border2);color:var(--w);padding:.78rem 1.8rem;border-radius:6px;font-size:.85rem;font-weight:600;letter-spacing:.3px;text-decoration:none;transition:all .28s}
+.btn-outline:hover{border-color:var(--c0);color:var(--c0);background:rgba(0,229,255,.05);transform:translateY(-3px)}
+
+/* HERO RIGHT CARD */
+.hero-card{background:rgba(3,12,22,.92);border:1px solid var(--border2);border-radius:14px;padding:1.4rem;backdrop-filter:blur(24px);position:relative;overflow:hidden;animation:fdr .9s .4s both}
+@keyframes fdr{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,255,.03),rgba(0,255,136,.015))}
+.hc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.hc-dots{display:flex;gap:.4rem}
+.hc-dots span{width:10px;height:10px;border-radius:50%;display:block}
+.hc-dots span:nth-child(1){background:#ff5f57}
+.hc-dots span:nth-child(2){background:#ffbd2e}
+.hc-dots span:nth-child(3){background:#28c940}
+.hc-lbl{font-family:var(--mono);font-size:.62rem;color:var(--w3);letter-spacing:2px}
+.hc-live{font-family:var(--mono);font-size:.6rem;color:var(--g0);display:flex;align-items:center;gap:.35rem}
+.hc-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g0);box-shadow:0 0 7px var(--g0)}
+.pipe-row{display:flex;align-items:center;gap:0;margin-bottom:1rem}
+.ps{flex:1;text-align:center;background:rgba(0,229,255,.07);border:1px solid var(--border);border-radius:5px;padding:.3rem .2rem;font-family:var(--mono);font-size:.55rem;color:var(--c0);animation:pglow 3s ease-in-out infinite}
+.ps:nth-child(3){background:rgba(0,255,136,.07);border-color:rgba(0,255,136,.18);color:var(--g0);animation-delay:.8s}
+.ps:nth-child(5){animation-delay:1.6s}
+.pa{color:var(--w3);font-size:.65rem;padding:0 2px;flex-shrink:0}
+@keyframes pglow{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 8px rgba(0,229,255,.1)}}
+.code-blk{background:rgba(0,0,0,.45);border:1px solid rgba(0,229,255,.07);border-radius:7px;padding:.95rem;font-family:var(--mono);font-size:.67rem;line-height:1.75;margin-bottom:.9rem;overflow:hidden}
+.kw{color:#ff79c6}.fn{color:#50fa7b}.st{color:var(--y0)}.cm{color:#6272a4;font-style:italic}.vr{color:var(--c0)}.nm{color:#bd93f9}.pr{color:var(--y0)}
+.hc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.hm{background:rgba(0,229,255,.04);border:1px solid var(--border);border-radius:7px;padding:.65rem;text-align:center}
+.hm-n{font-size:1.1rem;font-weight:700;color:var(--c0)}
+.hm-l{font-family:var(--mono);font-size:.55rem;color:var(--w3);margin-top:.15rem}
+
+/* CONTACT STRIP */
+.cstrip{position:relative;z-index:10;background:linear-gradient(90deg,rgba(0,119,182,.06),rgba(0,229,255,.04),rgba(0,255,136,.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 5%;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;overflow:hidden}
+.cstrip::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,229,255,.04),transparent);animation:scan 4s linear infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ci{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--w2)}
+.ci-i{color:var(--c0);font-size:.82rem}
+
+/* ABOUT */
+#about{background:rgba(0,5,12,.5)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-p{font-size:.92rem;color:var(--w2);line-height:1.88;margin-bottom:.9rem}
+.about-p strong{color:var(--c0);font-weight:600}
+.highlights{display:flex;flex-direction:column;gap:.75rem;margin-top:1.3rem}
+.ahi{display:flex;align-items:flex-start;gap:.8rem;padding:.85rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;transition:all .3s}
+.ahi:hover{border-color:var(--border2);background:rgba(0,229,255,.06);transform:translateX(4px)}
+.ahi-ic{font-size:1.15rem;flex-shrink:0;margin-top:.05rem}
+.ahi h5{font-size:.82rem;font-weight:600;color:var(--w);margin-bottom:.18rem}
+.ahi p{font-size:.75rem;color:var(--w3);line-height:1.6;margin:0}
+.about-r{display:flex;flex-direction:column;gap:1.3rem}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.4rem;position:relative;overflow:hidden}
+.mcard::after{content:'LIVE';position:absolute;top:.9rem;right:.9rem;font-family:var(--mono);font-size:.58rem;color:var(--g0);letter-spacing:2px;opacity:.7}
+.mc-t{font-family:var(--mono);font-size:.62rem;color:var(--w3);letter-spacing:2px;text-transform:uppercase;margin-bottom:.9rem}
+.mc-v{font-size:2rem;font-weight:700;color:var(--c0);line-height:1}
+.mc-v sup{font-size:.9rem;color:var(--g0)}
+.mc-s{font-size:.72rem;color:var(--w3);margin-top:.25rem}
+.mc-trend{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;color:var(--g0);margin-top:.45rem;font-weight:600}
+.sbars{display:flex;flex-direction:column;gap:.65rem}
+.sb{display:flex;align-items:center;gap:.9rem}
+.sb-l{font-size:.72rem;color:var(--w2);font-family:var(--mono);width:88px;flex-shrink:0}
+.sb-t{flex:1;height:3px;background:rgba(0,229,255,.08);border-radius:2px;overflow:hidden}
+.sb-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c0),var(--g0));width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.sb-p{font-family:var(--mono);font-size:.62rem;color:var(--c0);width:26px;text-align:right;flex-shrink:0}
+
+/* SKILLS */
+#skills{background:rgba(0,8,18,.6)}
+.skills-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.skc{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.4rem;transition:all .35s;position:relative;overflow:hidden}
+.skc::before{content:'';position:absolute;top:-100%;left:0;right:0;height:100%;background:linear-gradient(to bottom,rgba(0,229,255,.045),transparent);transition:top .4s}
+.skc:hover::before{top:0}
+.skc:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 18px 55px rgba(0,229,255,.08)}
+.skc-ic{font-size:1.7rem;margin-bottom:.8rem}
+.skc h4{font-size:.95rem;font-weight:600;color:var(--w);margin-bottom:.45rem;letter-spacing:-.2px}
+.skc p{font-size:.77rem;color:var(--w3);line-height:1.65;margin-bottom:.85rem}
+.sktags{display:flex;flex-wrap:wrap;gap:.3rem}
+.skt{font-family:var(--mono);font-size:.6rem;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.13);color:var(--c0);border-radius:3px;padding:.16rem .5rem}
+.skt.g{background:rgba(0,255,136,.07);border-color:rgba(0,255,136,.18);color:var(--g0)}
+.skt.y{background:rgba(255,214,10,.05);border-color:rgba(255,214,10,.18);color:var(--y0)}
+
+/* EXPERIENCE */
+#experience{background:rgba(0,3,10,.7)}
+.exp-layout{display:grid;grid-template-columns:260px 1fr;gap:3rem;align-items:start}
+.exp-tabs{display:flex;flex-direction:column;gap:.45rem;position:sticky;top:7rem}
+.exp-tab{padding:.75rem .95rem;border-radius:7px;border-left:2px solid transparent;font-size:.8rem;font-weight:500;color:var(--w3);cursor:none;transition:all .25s;background:transparent;border:1px solid transparent;text-align:left;width:100%}
+.exp-tab:hover{color:var(--w);background:rgba(0,229,255,.04)}
+.exp-tab.active{color:var(--c0);background:rgba(0,229,255,.055);border-color:var(--border);border-left-color:var(--c0)}
+.et-co{font-weight:700;display:block;margin-bottom:.1rem}
+.et-d{font-family:var(--mono);font-size:.6rem;letter-spacing:.5px}
+.exp-panel{display:none;animation:fdup .4s ease both}
+.exp-panel.active{display:block}
+.ep-role{font-size:1.35rem;font-weight:700;color:var(--w);letter-spacing:-.4px;margin-bottom:.25rem}
+.ep-co{font-size:.85rem;color:var(--c0);font-weight:500;margin-bottom:.18rem}
+.ep-date{font-family:var(--mono);font-size:.68rem;color:var(--w3);letter-spacing:.8px;margin-bottom:.8rem}
+.ep-pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.2rem}
+.ep-pill{font-family:var(--mono);font-size:.62rem;background:rgba(0,119,182,.1);border:1px solid rgba(0,119,182,.2);color:var(--c1);border-radius:3px;padding:.18rem .55rem}
+.ep-ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.ep-ul li{font-size:.84rem;color:var(--w2);padding-left:1.15rem;position:relative;line-height:1.6}
+.ep-ul li::before{content:'▸';position:absolute;left:0;color:var(--c0);font-size:.72rem;top:.07em}
+.ep-ul li strong{color:var(--w);font-weight:600}
+
+/* PROJECTS */
+#projects{background:rgba(0,5,14,.5)}
+.pf{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.pfb{font-family:var(--mono);font-size:.67rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--w3);padding:.38rem .95rem;border-radius:100px;cursor:none;transition:all .25s}
+.pfb:hover,.pfb.on{background:rgba(0,229,255,.07);border-color:var(--c0);color:var(--c0)}
+.proj-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.pjc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;position:relative;overflow:hidden;transition:all .35s}
+.pjc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c0),var(--g0));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.pjc:hover::after{transform:scaleX(1)}
+.pjc:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 22px 70px rgba(0,229,255,.09)}
+.pjc.feat{grid-column:span 2;background:linear-gradient(135deg,rgba(0,119,182,.07),rgba(0,255,136,.035))}
+.pj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.85rem}
+.pj-badge{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:rgba(0,255,136,.07);border:1px solid rgba(0,255,136,.18);color:var(--g0);border-radius:3px;padding:.18rem .55rem}
+.pjc.feat .pj-badge{background:rgba(0,229,255,.08);border-color:rgba(0,229,255,.22);color:var(--c0)}
+.pj-yr{font-family:var(--mono);font-size:.62rem;color:var(--w3)}
+.pj-h{font-size:1.02rem;font-weight:700;color:var(--w);margin-bottom:.18rem;letter-spacing:-.25px}
+.pj-co{font-size:.73rem;color:var(--c0);margin-bottom:.65rem;font-weight:500}
+.pj-desc{font-size:.78rem;color:var(--w3);line-height:1.65;margin-bottom:.85rem}
+.pj-stack{display:flex;flex-wrap:wrap;gap:.28rem}
+.pst{font-family:var(--mono);font-size:.6rem;background:rgba(0,102,255,.07);border:1px solid rgba(0,102,255,.14);color:rgba(176,196,222,.65);border-radius:3px;padding:.14rem .48rem}
+
+/* AUTOMATION */
+#automation{background:rgba(0,8,18,.6)}
+.auto-g{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+.auto-items{display:flex;flex-direction:column;gap:.72rem}
+.adi{display:flex;align-items:flex-start;gap:.85rem;padding:1.1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:9px;transition:all .3s}
+.adi:hover{border-color:var(--border2);background:rgba(0,229,255,.05);transform:translateX(5px)}
+.adi-ic{font-size:1.4rem;flex-shrink:0}
+.adi h5{font-weight:600;font-size:.85rem;color:var(--w);margin-bottom:.18rem}
+.adi p{font-size:.75rem;color:var(--w3);line-height:1.6}
+.adi p strong{color:var(--c0)}
+.code-wrap{background:rgba(0,0,0,.6);border:1px solid var(--border);border-radius:11px;overflow:hidden;font-family:var(--mono)}
+.cw-top{display:flex;align-items:center;gap:.45rem;padding:.65rem 1rem;background:rgba(0,229,255,.035);border-bottom:1px solid var(--border)}
+.cw-top span{font-size:.65rem;color:var(--w3);letter-spacing:1px}
+.cw-body{padding:1.1rem;font-size:.68rem;line-height:1.82;overflow-x:auto}
+
+/* STACK */
+#stack{background:rgba(0,3,8,.8)}
+.stabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.stab{font-family:var(--mono);font-size:.67rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--w3);padding:.38rem .95rem;border-radius:5px;cursor:none;transition:all .25s}
+.stab.on,.stab:hover{background:rgba(0,229,255,.07);border-color:var(--c0);color:var(--c0)}
+.spanel{display:none;animation:fdup .3s ease both;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.75rem}
+.spanel.on{display:grid}
+.si{background:rgba(0,229,255,.03);border:1px solid var(--border);border-radius:7px;padding:.85rem .95rem;display:flex;align-items:center;gap:.65rem;transition:all .25s}
+.si:hover{border-color:var(--border2);background:rgba(0,229,255,.07);transform:translateY(-2px)}
+.si-ic{font-size:1.15rem;flex-shrink:0}
+.si-n{font-size:.75rem;font-weight:500;color:var(--w2)}
+.si-lv{font-family:var(--mono);font-size:.56rem;color:var(--g0);margin-top:.1rem}
+
+/* METRICS */
+#metrics{background:rgba(0,6,15,.7);padding:6rem 5%;overflow:hidden;position:relative;z-index:10}
+#mc-canvas{position:absolute;inset:0;opacity:.12;pointer-events:none}
+.met-content{position:relative;z-index:2}
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-bottom:3.5rem}
+.mg{background:rgba(0,229,255,.035);border:1px solid var(--border);border-radius:11px;padding:1.6rem;text-align:center;position:relative;overflow:hidden;transition:all .3s}
+.mg:hover{border-color:var(--border2);transform:translateY(-3px)}
+.mg::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(0,229,255,.055),transparent 60%)}
+.mg-ic{font-size:1.4rem;margin-bottom:.7rem}
+.mg-n{font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--c0),var(--g0));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.35rem}
+.mg-l{font-family:var(--mono);font-size:.62rem;color:var(--w3);letter-spacing:1px;text-transform:uppercase;line-height:1.5}
+.mir{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.mic{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.4rem}
+.mic-t{font-family:var(--mono);font-size:.65rem;color:var(--c0);letter-spacing:2px;text-transform:uppercase;margin-bottom:.9rem}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(0,229,255,.05);font-size:.8rem}
+.sr:last-child{border:none}
+.sr-l{color:var(--w3)}
+.sr-v{color:var(--w);font-weight:600;font-family:var(--mono);font-size:.75rem}
+.dis{display:flex;flex-direction:column;gap:.55rem}
+.di{display:flex;align-items:center;gap:.75rem}
+.di-n{font-size:.78rem;color:var(--w2);flex:1}
+.di-b{height:3px;background:rgba(0,229,255,.08);border-radius:2px;flex:2;overflow:hidden}
+.di-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c0),var(--g0));transition:width 1.6s ease}
+.di-p{font-family:var(--mono);font-size:.62rem;color:var(--g0);width:28px;text-align:right}
+
+/* EDUCATION */
+#education{background:rgba(0,4,12,.5)}
+.edu-g{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.edu-sec-t{font-family:var(--mono);font-size:.68rem;color:var(--w3);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem;font-weight:500}
+.edu-items{display:flex;flex-direction:column;gap:.85rem}
+.educ{display:flex;align-items:flex-start;gap:.9rem;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--border);border-radius:9px;transition:all .3s}
+.educ:hover{border-color:var(--border2);transform:translateX(4px)}
+.educ-ic{font-size:1.5rem;flex-shrink:0}
+.educ h5{font-weight:600;color:var(--w);margin-bottom:.18rem;font-size:.88rem}
+.educ p{font-size:.75rem;color:var(--w3)}
+.educ .ey{font-family:var(--mono);font-size:.62rem;color:var(--c0);margin-top:.28rem}
+.cert-g{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.certc{background:rgba(0,255,136,.035);border:1px solid rgba(0,255,136,.1);border-radius:7px;padding:.95rem;text-align:center;transition:all .3s}
+.certc:hover{border-color:rgba(0,255,136,.28);background:rgba(0,255,136,.065)}
+.cert-ic{font-size:1.25rem;margin-bottom:.35rem}
+.cert-n{font-size:.72rem;font-weight:600;color:var(--w);line-height:1.4}
+.cert-f{font-family:var(--mono);font-size:.6rem;color:var(--g0);margin-top:.28rem}
+
+/* WHY */
+#why{background:rgba(0,8,20,.6)}
+.why-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.whc{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.4rem;transition:all .3s}
+.whc:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 18px 55px rgba(0,229,255,.07)}
+.wh-num{font-size:2.8rem;font-weight:700;color:rgba(0,229,255,.09);line-height:1;margin-bottom:.45rem}
+.whc h4{font-weight:600;color:var(--w);margin-bottom:.45rem;font-size:.92rem}
+.whc p{font-size:.77rem;color:var(--w3);line-height:1.72}
+
+/* CONTACT */
+#contact{background:linear-gradient(180deg,rgba(0,6,15,.7),rgba(0,119,182,.04));text-align:center}
+.ccards{display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap;margin-top:2.5rem}
+.ccrd{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.4rem 1.8rem;min-width:185px;transition:all .3s}
+.ccrd:hover{border-color:var(--c0);background:rgba(0,229,255,.065);transform:translateY(-4px)}
+.cc-ic{font-size:1.4rem;margin-bottom:.45rem}
+.cc-l{font-family:var(--mono);font-size:.62rem;color:var(--c0);letter-spacing:2px;text-transform:uppercase;margin-bottom:.25rem}
+.cc-v{font-size:.82rem;color:var(--w)}
+.cform{max-width:580px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:.9rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.finp{background:rgba(0,229,255,.04);border:1px solid var(--border);border-radius:7px;padding:.8rem .95rem;font-family:var(--font);font-size:.85rem;color:var(--w);outline:none;transition:border-color .2s;width:100%}
+.finp:focus{border-color:var(--c0)}
+.finp::placeholder{color:var(--w3)}
+.fta{resize:vertical;min-height:115px}
+.fbtn{background:linear-gradient(135deg,var(--c0),var(--g0));color:var(--bg0);border:none;border-radius:7px;padding:.9rem 2.2rem;font-family:var(--font);font-size:.9rem;font-weight:700;letter-spacing:.3px;cursor:none;transition:all .28s}
+.fbtn:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,229,255,.28)}
+
+/* FOOTER */
+footer{background:rgba(0,2,6,1);border-top:1px solid var(--border);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.3rem;position:relative;z-index:10}
+.fl{font-family:var(--mono);font-size:.82rem;color:var(--w3);letter-spacing:1px}
+.fl strong{color:var(--c0)}
+.fl-ul{display:flex;gap:1.8rem;list-style:none}
+.fl-ul a{font-size:.75rem;color:var(--w3);text-decoration:none;transition:color .2s}
+.fl-ul a:hover{color:var(--c0)}
+.fc{font-family:var(--mono);font-size:.65rem;color:var(--w3);letter-spacing:.8px}
+
+/* FLOATING */
+.flt{position:fixed;pointer-events:none;z-index:2;opacity:.035;font-weight:700;font-family:var(--mono);color:var(--c0);animation:fltUp linear infinite}
+@keyframes fltUp{from{transform:translateY(105vh) rotate(0deg)}to{transform:translateY(-15vh) rotate(180deg)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:1fr}.hero-card{display:none}
+  .about-grid,.exp-layout,.auto-g,.edu-g,.mir{grid-template-columns:1fr}
+  .skills-g{grid-template-columns:repeat(2,1fr)}
+  .proj-g{grid-template-columns:1fr 1fr}.pjc.feat{grid-column:span 1}
+  .met-grid{grid-template-columns:repeat(2,1fr)}
+  .why-g{grid-template-columns:1fr 1fr}
+  .exp-layout{grid-template-columns:1fr}
+  .exp-tabs{flex-direction:row;overflow-x:auto;position:static}
+  .exp-tab{flex-shrink:0}
+}
+@media(max-width:768px){
+  .nav-ul{display:none}.nav-ul.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(2,6,9,.98);padding:1.4rem;gap:.9rem;border-bottom:1px solid var(--border)}
+  .ham{display:flex}
+  section{padding:5rem 5%}
+  .skills-g,.proj-g{grid-template-columns:1fr}
+  .met-grid{grid-template-columns:1fr 1fr}
+  .why-g{grid-template-columns:1fr}
+  .cert-g{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+<div id="prog"></div>
+<canvas id="c-stars"></canvas><canvas id="c-neural"></canvas><canvas id="c-grid"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">C·O</div>
+  <div class="ld-track"><div class="ld-fill" id="ldfill"></div></div>
+  <div class="ld-info"><span class="ld-pct" id="ldpct">0%</span><span class="ld-msg" id="ldmsg">Loading...</span></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo"><div class="ldot"></div>Chittiboina Omkar</div>
+  <ul class="nav-ul" id="navul">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#automation">Automation</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#metrics">Market</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:chittiboina.omkaar@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="ham" id="ham" onclick="document.getElementById('navul').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="horb orb1"></div><div class="horb orb2"></div><div class="horb orb3"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="live"></div>Available · Senior Roles · 2026</div>
+      <h1 class="hero-name">Chittiboina<span class="gline">Omkar</span></h1>
+      <div class="hero-role"><span id="tw"></span></div>
+      <p class="hero-desc">Architecting the <strong>data backbone of global enterprises</strong> — from zero-loss migrations to Microsoft Fabric lakehouses. <strong>Python automation</strong> across Healthcare, Insurance, Banking &amp; FMCG. <strong>5+ years</strong> delivering cloud-native analytics at scale across Azure, AWS &amp; GCP.</p>
+      <div class="hstats">
+        <div class="hs"><div class="hs-n" data-target="5">0<sup>+</sup></div><div class="hs-l">Years Exp</div></div>
+        <div class="hs"><div class="hs-n" data-target="3">0</div><div class="hs-l">Clouds</div></div>
+        <div class="hs"><div class="hs-n" data-target="8">0</div><div class="hs-l">Domains</div></div>
+        <div class="hs"><div class="hs-n" data-target="500" data-s="+">0</div><div class="hs-l">Tables Migrated</div></div>
+      </div>
+      <div class="hbtns">
+        <a href="#projects" class="btn-primary"><span>🚀 View Projects</span></a>
+        <a href="#contact" class="btn-outline">💼 Let's Work Together</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-dots"><span></span><span></span><span></span></div>
+          <div class="hc-lbl">PIPELINE · ACTIVE</div>
+          <div class="hc-live">Running</div>
+        </div>
+        <div class="pipe-row">
+          <div class="ps">INGEST</div><div class="pa">→</div>
+          <div class="ps">BRONZE</div><div class="pa">→</div>
+          <div class="ps">SILVER</div><div class="pa">→</div>
+          <div class="ps">GOLD</div><div class="pa">→</div>
+          <div class="ps">BI</div>
+        </div>
+        <div class="code-blk">
+<span class="cm"># MPI Insurance · MS Fabric · Live</span><br/>
+<span class="kw">def</span> <span class="fn">dq_engine</span><span class="pr">(</span><span class="vr">table</span>, <span class="vr">batch_id</span><span class="pr">)</span>:<br/>
+&nbsp;&nbsp;<span class="vr">rules</span> = <span class="fn">load_control_table</span><span class="pr">(</span><span class="vr">table</span><span class="pr">)</span><br/>
+&nbsp;&nbsp;<span class="kw">for</span> <span class="vr">r</span> <span class="kw">in</span> <span class="vr">rules</span>: <span class="fn">spark_validate</span><span class="pr">(</span><span class="vr">r</span><span class="pr">)</span><br/>
+&nbsp;&nbsp;<span class="fn">audit_log</span><span class="pr">(</span><span class="vr">table</span>, <span class="vr">batch_id</span><span class="pr">)</span><br/>
+&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"✅ DQ PASSED · ZERO LOSS"</span>
+        </div>
+        <div class="hc-metrics">
+          <div class="hm"><div class="hm-n">500+</div><div class="hm-l">Tables</div></div>
+          <div class="hm"><div class="hm-n">0</div><div class="hm-l">Data Loss</div></div>
+          <div class="hm"><div class="hm-n">3x</div><div class="hm-l">Faster ETL</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="cstrip">
+  <div class="ci"><span class="ci-i">📧</span>chittiboina.omkaar@gmail.com</div>
+  <div class="ci"><span class="ci-i">📱</span>+91 79975 10731</div>
+  <div class="ci"><span class="ci-i">📍</span>Hyderabad, India</div>
+  <div class="ci"><span class="ci-i">🏢</span>Coforge · Senior Software Engineer – Data</div>
+  <div class="ci"><span class="ci-i">💡</span>Open to Hybrid &amp; Remote</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about"><div class="container">
+  <div class="rv">
+    <div class="eyebrow">Profile</div>
+    <h2 class="sec-h">The Engineer Who <span class="hl">Delivers</span>,<br>Not Just Designs</h2>
+    <p class="sec-sub">5+ years building enterprise data systems from scratch — shipping production-grade platforms trusted by global banks, airlines, retailers and insurers worldwide.</p>
+  </div>
+  <div class="about-grid">
+    <div class="rvl">
+      <p class="about-p">I'm <strong>Chittiboina Omkar</strong>, a Senior Data Engineer based in Hyderabad, India with deep expertise in cloud data platform engineering, ETL/ELT development, Python automation, and data quality framework design.</p>
+      <p class="about-p">My career spans enterprise clients across <strong>Airlines (Virgin Australia), Banking/ESG (HSBC), Insurance (Manitoba Public Insurance), Retail (Costa Coffee), FMCG (PepsiCo),</strong> and <strong>Travel Retail (DFS Group)</strong> — delivering on Azure, AWS and GCP.</p>
+      <p class="about-p">Beyond corporate projects, I drive <strong>Python automation solutions</strong> across Healthcare data pipelines, Insurance claims processing, Mastercard payment analytics, on-premise to cloud migrations, and legal/compliance data systems — combining my unique B.Com + Technology + legal awareness background.</p>
+      <div class="highlights">
+        <div class="ahi"><div class="ahi-ic">🧠</div><div><h5>Microsoft Fabric Pioneer</h5><p>One of India's few engineers with hands-on production Fabric delivery (MPI Insurance, 2026). Medallion architecture, OneLake, DQ rule engines, PyTest automation.</p></div></div>
+        <div class="ahi"><div class="ahi-ic">☁️</div><div><h5>True Multi-Cloud Engineer</h5><p>Production AWS Databricks migrations (Virgin Australia) and GCP BigQuery ESG platforms (HSBC). Real enterprise workloads — not sandbox experiments.</p></div></div>
+        <div class="ahi"><div class="ahi-ic">🤖</div><div><h5>Python Automation Expert</h5><p>Bulk migration scripts, DQ engines, healthcare data pipelines, insurance claims automation. Python as a force multiplier for enterprise scale.</p></div></div>
+        <div class="ahi"><div class="ahi-ic">⚖️</div><div><h5>Commerce + Legal + Technology</h5><p>Unique blend enabling ESG compliance (HSBC), HIPAA healthcare pipelines, PCI-DSS banking, audit trail design — rare in a data engineer.</p></div></div>
+      </div>
+    </div>
+    <div class="about-r rvr">
+      <div class="mcard">
+        <div class="mc-t">Senior Data Engineer · India Market 2026</div>
+        <div class="mc-v">₹35<sup>LPA+</sup></div>
+        <div class="mc-s">Senior Azure/Fabric engineers with 5+ yrs — Hyderabad/Bangalore</div>
+        <div class="mc-trend">↑ +22% YoY demand growth (NASSCOM 2026)</div>
+      </div>
+      <div class="mcard">
+        <div class="mc-t">Skill Proficiency</div>
+        <div class="sbars">
+          <div class="sb"><div class="sb-l">PySpark/Python</div><div class="sb-t"><div class="sb-f" data-w="95"></div></div><div class="sb-p">95%</div></div>
+          <div class="sb"><div class="sb-l">Azure / ADF</div><div class="sb-t"><div class="sb-f" data-w="92"></div></div><div class="sb-p">92%</div></div>
+          <div class="sb"><div class="sb-l">MS Fabric</div><div class="sb-t"><div class="sb-f" data-w="90"></div></div><div class="sb-p">90%</div></div>
+          <div class="sb"><div class="sb-l">SQL / T-SQL</div><div class="sb-t"><div class="sb-f" data-w="95"></div></div><div class="sb-p">95%</div></div>
+          <div class="sb"><div class="sb-l">Databricks</div><div class="sb-t"><div class="sb-f" data-w="88"></div></div><div class="sb-p">88%</div></div>
+          <div class="sb"><div class="sb-l">AWS / GCP</div><div class="sb-t"><div class="sb-f" data-w="82"></div></div><div class="sb-p">82%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills"><div class="container">
+  <div class="rv"><div class="eyebrow">Expertise</div><h2 class="sec-h">What I <span class="hl">Master</span></h2><p class="sec-sub">Production-tested expertise across the full modern data engineering stack — from ingestion to analytics-ready insights.</p></div>
+  <div class="skills-g">
+    <div class="skc rv d1"><div class="skc-ic">🏗️</div><h4>Lakehouse Architecture</h4><p>Medallion Architecture (Bronze/Silver/Gold), Delta Lake, OneLake, Max Batch ID incremental logic, control-table metadata frameworks. Designed for zero full-reloads and maximum performance.</p><div class="sktags"><span class="skt">Delta Lake</span><span class="skt">OneLake</span><span class="skt">Bronze/Silver/Gold</span><span class="skt">Incremental Load</span></div></div>
+    <div class="skc rv d2"><div class="skc-ic">☁️</div><h4>Multi-Cloud Platforms</h4><p>Azure (ADF, Databricks, Synapse, ADLS Gen2, Fabric), AWS (Databricks, S3), GCP (BigQuery, GCS). Cloud-native with production deployments across all three hyperscalers.</p><div class="sktags"><span class="skt">Microsoft Fabric</span><span class="skt">Azure Databricks</span><span class="skt g">AWS Databricks</span><span class="skt y">GCP BigQuery</span></div></div>
+    <div class="skc rv d3"><div class="skc-ic">🤖</div><h4>Data Quality Engineering</h4><p>End-to-end DQ frameworks — control-table rule engines, dynamic SQL-to-PySpark conversion, pass/fail record counting, Parquet failure capture, full audit log tables, PyTest automation.</p><div class="sktags"><span class="skt">DQ Rule Engine</span><span class="skt">PyTest</span><span class="skt">Audit Logging</span><span class="skt g">Zero-Defect</span></div></div>
+    <div class="skc rv d4"><div class="skc-ic">⚡</div><h4>ETL/ELT at Scale</h4><p>ADF, Fabric Pipelines, IBM DataStage, Alteryx, SSIS to cloud-native. Expert in bulk load tuning, reconciliation frameworks, and phased migration strategies across enterprise environments.</p><div class="sktags"><span class="skt">ADF</span><span class="skt">IBM DataStage</span><span class="skt">Alteryx</span><span class="skt">MigXpress</span></div></div>
+    <div class="skc rv d5"><div class="skc-ic">🐍</div><h4>Python Engineering</h4><p>Automation frameworks, healthcare data pipelines, insurance claims processing, bulk migration orchestration, Excel-driven parameter systems. Python as an enterprise scale-multiplier.</p><div class="sktags"><span class="skt">PySpark</span><span class="skt g">Automation</span><span class="skt">Healthcare ETL</span><span class="skt">PyTest</span></div></div>
+    <div class="skc rv d6"><div class="skc-ic">📐</div><h4>Data Architecture</h4><p>Star/Snowflake Schema, SCD Types 1/2/3, Data Vault, Fact & Dimension design, Kimball and Inmon. Full DWH lifecycle from raw ingestion to analytics-ready outputs.</p><div class="sktags"><span class="skt">Star Schema</span><span class="skt">SCD 1/2/3</span><span class="skt">Data Vault</span><span class="skt y">Kimball/Inmon</span></div></div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience"><div class="container">
+  <div class="rv"><div class="eyebrow">Career</div><h2 class="sec-h">5+ Years of <span class="hl">Enterprise Delivery</span></h2><p class="sec-sub">A consistent trail of production cloud platforms, zero-defect migrations, and data quality transformations for global Fortune 500 clients.</p></div>
+  <div class="exp-layout rv">
+    <div class="exp-tabs">
+      <button class="exp-tab active" onclick="showExp('coforge',this)"><span class="et-co">Coforge</span><span class="et-d">Jun 2024 → Present</span></button>
+      <button class="exp-tab" onclick="showExp('future',this)"><span class="et-co">Future Soft India</span><span class="et-d">Jan 2024 → Mar 2024</span></button>
+      <button class="exp-tab" onclick="showExp('cognizant',this)"><span class="et-co">Cognizant</span><span class="et-d">Aug 2022 → Jan 2023</span></button>
+      <button class="exp-tab" onclick="showExp('ibm',this)"><span class="et-co">IBM India</span><span class="et-d">Aug 2017 → Jul 2022</span></button>
+    </div>
+    <div id="ep-coforge" class="exp-panel active">
+      <div class="ep-role">Senior Software Engineer – Data</div>
+      <div class="ep-co">Coforge · Enterprise Technology Services</div>
+      <div class="ep-date">JUN 2024 → PRESENT · Hyderabad, India</div>
+      <div class="ep-pills"><span class="ep-pill">Microsoft Fabric</span><span class="ep-pill">AWS Databricks</span><span class="ep-pill">Azure ADF</span><span class="ep-pill">GCP BigQuery</span><span class="ep-pill">PySpark</span><span class="ep-pill">PyTest</span></div>
+      <ul class="ep-ul">
+        <li><strong>MPI Insurance (Jan 2026–Present):</strong> Built complete Microsoft Fabric Silver layer with control-table metadata framework, Max Batch ID incremental logic, DQ rule engine (SQL→PySpark), PyTest suites, and full audit log observability for Canada's largest public insurer.</li>
+        <li><strong>Virgin Australia (Apr–Dec 2025):</strong> Led Greenplum → AWS Databricks Delta Lake migration. Python-automated 500+ table bulk migrations from Excel parameter files. Reconciliation framework — zero data loss across all migration phases.</li>
+        <li><strong>Costa Coffee (Jan–Apr 2025):</strong> Delivered full Medallion Architecture (Bronze→Silver→Gold) on Azure. ADF pipelines from REST APIs, CSVs, XMLs into ADLS Gen2. Cross-layer DQ validation eliminating Power BI reporting errors.</li>
+        <li><strong>HSBC ESG Reporting (Jul–Dec 2024):</strong> Consolidated ESG metrics from Teradata, BigQuery, GCS for regulatory compliance. Source-to-target validation, Qlik reporting enablement, post-deployment accuracy sign-offs.</li>
+        <li>Managed all deployments via <strong>Azure DevOps CI/CD</strong>, pull request reviews, and branch strategy across four enterprise accounts simultaneously.</li>
+      </ul>
+    </div>
+    <div id="ep-future" class="exp-panel">
+      <div class="ep-role">Senior Consultant</div>
+      <div class="ep-co">Future Soft India Pvt. Ltd.</div>
+      <div class="ep-date">JAN 2024 → MAR 2024</div>
+      <div class="ep-pills"><span class="ep-pill">Azure Data Factory</span><span class="ep-pill">Azure Databricks</span><span class="ep-pill">Alteryx</span><span class="ep-pill">Azure Synapse</span><span class="ep-pill">T-SQL/PL/SQL</span></div>
+      <ul class="ep-ul">
+        <li><strong>PepsiCo (FMCG):</strong> Led migration of Alteryx ETL workflows to cloud-native ADF + Databricks for enterprise analytics platform.</li>
+        <li>Converted Oracle PL/SQL stored procedures to <strong>SQL Server T-SQL</strong> with SCD Type 1 &amp; 2 business rule implementations.</li>
+        <li>Deployed ADF <strong>Schedule and Tumbling Window Triggers</strong> integrating Azure Synapse Analytics dedicated pools for global BI consumption.</li>
+      </ul>
+    </div>
+    <div id="ep-cognizant" class="exp-panel">
+      <div class="ep-role">Associate Developer</div>
+      <div class="ep-co">Cognizant Technology Solutions</div>
+      <div class="ep-date">AUG 2022 → JAN 2023</div>
+      <div class="ep-pills"><span class="ep-pill">Azure Data Factory</span><span class="ep-pill">Azure Databricks</span><span class="ep-pill">Delta Lake</span><span class="ep-pill">Azure Synapse</span></div>
+      <ul class="ep-ul">
+        <li><strong>DFS Group (Travel Retail):</strong> Data modernisation for global luxury travel retail. Data profiling across Oracle and SQL Server source systems.</li>
+        <li>Configured <strong>ADF Linked Services</strong> connecting File Share, Oracle, Blob, and ADLS Gen2 sources and targets.</li>
+        <li>Built Databricks <strong>PySpark notebooks</strong> applying business transformation rules, Delta Lake merge/upsert operations loading Synapse Fact &amp; Dimension tables.</li>
+      </ul>
+    </div>
+    <div id="ep-ibm" class="exp-panel">
+      <div class="ep-role">Software Engineer</div>
+      <div class="ep-co">IBM India · 5 Years</div>
+      <div class="ep-date">AUG 2017 → JUL 2022</div>
+      <div class="ep-pills"><span class="ep-pill">IBM DataStage</span><span class="ep-pill">Oracle</span><span class="ep-pill">SQL Server</span><span class="ep-pill">DB2</span></div>
+      <ul class="ep-ul">
+        <li>5-year foundation at one of the world's top technology companies — building enterprise software solutions across diverse global client environments.</li>
+        <li>Developed deep expertise in <strong>IBM DataStage ETL</strong>, Oracle PL/SQL, SQL Server, DB2, and enterprise data architecture patterns.</li>
+        <li>Transition into <strong>cloud-native data engineering</strong> — the foundation of all subsequent Azure, AWS, and GCP expertise.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects"><div class="container">
+  <div class="rv"><div class="eyebrow">Portfolio</div><h2 class="sec-h">Key <span class="hl">Projects</span> &amp; Engagements</h2><p class="sec-sub">Enterprise-scale cloud data projects across 3 hyperscalers, 8 industry verticals. Every project delivered on time, on spec, zero data loss.</p></div>
+  <div class="pf rv">
+    <button class="pfb on" onclick="filterP('all',this)">All</button>
+    <button class="pfb" onclick="filterP('azure',this)">Azure</button>
+    <button class="pfb" onclick="filterP('aws',this)">AWS</button>
+    <button class="pfb" onclick="filterP('gcp',this)">GCP</button>
+    <button class="pfb" onclick="filterP('fabric',this)">MS Fabric</button>
+    <button class="pfb" onclick="filterP('python',this)">Python</button>
+  </div>
+  <div class="proj-g rv" id="pjg">
+    <div class="pjc feat" data-t="fabric azure python">
+      <div class="pj-top"><div class="pj-badge">🛡️ Insurance · Current</div><div class="pj-yr">JAN 2026 → NOW</div></div>
+      <div class="pj-h">Manitoba Public Insurance (MPI)</div>
+      <div class="pj-co">Coforge · Senior Data Engineer · Microsoft Fabric Lakehouse</div>
+      <div class="pj-desc">Canada's largest public insurer. Complete Silver layer on Microsoft Fabric: control-table metadata framework, Max Batch ID incremental logic, DQ rule engine (SQL→PySpark), PyTest suites generating CSV reports, end-to-end audit logging. Zero full-reloads. Full CI/CD via Azure DevOps.</div>
+      <div class="pj-stack"><span class="pst">Microsoft Fabric</span><span class="pst">OneLake</span><span class="pst">Fabric Notebooks</span><span class="pst">PySpark</span><span class="pst">PyTest</span><span class="pst">Azure DevOps</span><span class="pst">Delta Tables</span><span class="pst">Parquet</span></div>
+    </div>
+    <div class="pjc" data-t="aws python">
+      <div class="pj-top"><div class="pj-badge">✈️ Airlines</div><div class="pj-yr">APR–DEC 2025</div></div>
+      <div class="pj-h">Virgin Australia</div>
+      <div class="pj-co">Coforge · Data Engineer · Team 55</div>
+      <div class="pj-desc">Greenplum → AWS Databricks lakehouse. Python-automated 500+ table bulk migrations via Excel parameter files. Zero-loss reconciliation. Complex type resolution (timestamp TZ, money, interval).</div>
+      <div class="pj-stack"><span class="pst">AWS Databricks</span><span class="pst">Amazon S3</span><span class="pst">Delta Lake</span><span class="pst">MigXpress</span><span class="pst">Python</span><span class="pst">PySpark</span></div>
+    </div>
+    <div class="pjc" data-t="azure">
+      <div class="pj-top"><div class="pj-badge">☕ Retail</div><div class="pj-yr">JAN–APR 2025</div></div>
+      <div class="pj-h">Costa Coffee</div>
+      <div class="pj-co">Coforge · ETL Developer · Team 8</div>
+      <div class="pj-desc">Full Medallion Architecture (Bronze→Silver→Gold) on Azure. ADF pipelines from REST APIs, flat files, databases into ADLS Gen2. Cross-layer DQ validation powering Power BI.</div>
+      <div class="pj-stack"><span class="pst">Azure Data Factory</span><span class="pst">ADLS Gen2</span><span class="pst">Azure Databricks</span><span class="pst">Medallion Arch</span><span class="pst">Power BI</span></div>
+    </div>
+    <div class="pjc" data-t="gcp">
+      <div class="pj-top"><div class="pj-badge">🏦 Banking/ESG</div><div class="pj-yr">JUL–DEC 2024</div></div>
+      <div class="pj-h">HSBC ESG Reporting</div>
+      <div class="pj-co">Coforge · Data Analyst · Team 15</div>
+      <div class="pj-desc">ESG metrics from Teradata, BigQuery, GCS for HSBC regulatory compliance. Source-to-target validation, Qlik reporting enablement. Governance-grade delivery in a compliance context.</div>
+      <div class="pj-stack"><span class="pst">GCP BigQuery</span><span class="pst">Google Cloud Storage</span><span class="pst">Teradata</span><span class="pst">Jupyter Lab</span><span class="pst">Qlik</span></div>
+    </div>
+    <div class="pjc" data-t="azure python">
+      <div class="pj-top"><div class="pj-badge">🥤 FMCG</div><div class="pj-yr">JAN–MAR 2024</div></div>
+      <div class="pj-h">PepsiCo</div>
+      <div class="pj-co">Future Soft · Senior Consultant · Team 15</div>
+      <div class="pj-desc">Alteryx → cloud-native migration. Oracle PL/SQL→T-SQL, SCD 1 &amp; 2, ADF Tumbling Window triggers, Synapse integration for global BI.</div>
+      <div class="pj-stack"><span class="pst">Azure Data Factory</span><span class="pst">Databricks</span><span class="pst">Azure Synapse</span><span class="pst">Alteryx</span><span class="pst">T-SQL/PL/SQL</span></div>
+    </div>
+    <div class="pjc" data-t="azure">
+      <div class="pj-top"><div class="pj-badge">🛍️ Travel Retail</div><div class="pj-yr">2022–2023</div></div>
+      <div class="pj-h">DFS Group</div>
+      <div class="pj-co">Cognizant · Associate Developer · Team 10</div>
+      <div class="pj-desc">Data modernisation for global luxury travel retail. ADF Linked Services, Databricks PySpark notebooks, Delta Lake merge operations loading enterprise Synapse DWH.</div>
+      <div class="pj-stack"><span class="pst">Azure Data Factory</span><span class="pst">Azure Databricks</span><span class="pst">Delta Lake</span><span class="pst">Azure Synapse</span><span class="pst">Oracle</span></div>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- AUTOMATION -->
+<section id="automation"><div class="container">
+  <div class="rv"><div class="eyebrow">Python Automation</div><h2 class="sec-h">Automation <span class="hl">Across Industries</span></h2><p class="sec-sub">Python as a force multiplier — Healthcare, Insurance, Banking, Mastercard payments, cloud migration workflows, and compliance data systems.</p></div>
+  <div class="auto-g">
+    <div class="auto-items rvl">
+      <div class="adi"><div class="adi-ic">🏥</div><div><h5>Healthcare Data Pipelines</h5><p>HIPAA-compliant ETL — patient data ingestion, clinical records transformation, <strong>FHIR-compatible pipelines</strong>, automated claims validation. Supports provider analytics and population health platforms.</p></div></div>
+      <div class="adi"><div class="adi-ic">🛡️</div><div><h5>Insurance Claims Automation</h5><p>End-to-end claims processing — policy data ingestion, <strong>fraud detection pipelines</strong>, premium calculation, actuarial data feeds. AI-driven automation reduces cycle time by up to 30%.</p></div></div>
+      <div class="adi"><div class="adi-ic">💳</div><div><h5>Mastercard / Banking Analytics</h5><p>Payment transaction data engineering — transaction reconciliation, <strong>fraud analytics pipelines</strong>, merchant data processing, PCI-DSS compliant regulatory reporting at high throughput.</p></div></div>
+      <div class="adi"><div class="adi-ic">🔄</div><div><h5>On-Prem ↔ Cloud Migration</h5><p>Bidirectional migration — on-premise (Greenplum, Oracle, SQL Server) → Azure/AWS/GCP and reverse for hybrid architectures. <strong>Schema conversion, reconciliation, zero data loss.</strong></p></div></div>
+      <div class="adi"><div class="adi-ic">⚖️</div><div><h5>Legal &amp; Compliance Data</h5><p>B.Com + legal awareness enables <strong>governance-grade frameworks</strong> — ESG compliance (HSBC), HIPAA healthcare, PCI-DSS banking, audit trail design for compliance teams.</p></div></div>
+      <div class="adi"><div class="adi-ic">📊</div><div><h5>Reporting Automation</h5><p>Automated DQ reports, reconciliation dashboards, stakeholder sign-off workflows, <strong>CSV/Excel report generation</strong> — turning manual QA into self-driving quality systems.</p></div></div>
+    </div>
+    <div class="code-wrap rvr">
+      <div class="cw-top"><div class="hc-dots"><span></span><span></span><span></span></div><span>healthcare_pipeline.py · Omkar's Framework</span></div>
+      <div class="cw-body">
+<span class="cm"># Healthcare ETL Pipeline · HIPAA Compliant</span><br/>
+<span class="cm"># Python Automation by Chittiboina Omkar</span><br/><br/>
+<span class="kw">import</span> <span class="vr">pandas</span> <span class="kw">as</span> <span class="vr">pd</span><br/>
+<span class="kw">from</span> <span class="vr">pyspark.sql</span> <span class="kw">import</span> <span class="vr">SparkSession</span><br/>
+<span class="kw">from</span> <span class="vr">delta</span> <span class="kw">import</span> <span class="vr">DeltaTable</span><br/><br/>
+<span class="kw">class</span> <span class="fn">HealthcareETL</span>:<br/>
+&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(<span class="vr">self</span>, <span class="vr">config</span>):<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">self</span>.<span class="vr">spark</span> = <span class="vr">SparkSession</span>.<span class="vr">builder</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">appName</span>(<span class="st">"HealthPipeline"</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">getOrCreate</span>()<br/><br/>
+&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">ingest_patient_data</span>(<span class="vr">self</span>, <span class="vr">src</span>):<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># Read HL7/FHIR patient records</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">df</span> = <span class="vr">self</span>.<span class="vr">spark</span>.<span class="fn">read</span>.<span class="fn">json</span>(<span class="vr">src</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="vr">self</span>.<span class="fn">_mask_pii</span>(<span class="vr">df</span>)<br/><br/>
+&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">validate_claims</span>(<span class="vr">self</span>, <span class="vr">df</span>):<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># DQ: ICD codes, amounts, dates</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">rules</span> = <span class="fn">load_dq_rules</span>(<span class="st">"insurance"</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> <span class="vr">rule</span> <span class="kw">in</span> <span class="vr">rules</span>:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">audit_log</span>.<span class="fn">write</span>(<span class="vr">rule</span>, <span class="vr">rule</span>.<span class="fn">run</span>(<span class="vr">df</span>))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="vr">df</span>.<span class="fn">filter</span>(<span class="st">"dq_passed=true"</span>)<br/><br/>
+&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">run</span>(<span class="vr">self</span>):<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">raw</span> = <span class="vr">self</span>.<span class="fn">ingest_patient_data</span>()<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">clean</span> = <span class="vr">self</span>.<span class="fn">validate_claims</span>(<span class="vr">raw</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="vr">self</span>.<span class="fn">load_gold_layer</span>(<span class="vr">clean</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="st">f"✅ </span><span class="pr">{</span><span class="vr">clean</span>.<span class="fn">count</span>()<span class="pr">}</span><span class="st"> records loaded"</span>)
+      </div>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="stack"><div class="container">
+  <div class="rv"><div class="eyebrow">Technology</div><h2 class="sec-h">Complete <span class="hl">Tech Arsenal</span></h2><p class="sec-sub">Every tool battle-tested in production enterprise delivery. No sandbox certifications — real production experience across global clients.</p></div>
+  <div class="stabs rv">
+    <button class="stab on" onclick="showS('cloud',this)">☁️ Cloud</button>
+    <button class="stab" onclick="showS('etl',this)">⚡ ETL/ELT</button>
+    <button class="stab" onclick="showS('lang',this)">🐍 Languages</button>
+    <button class="stab" onclick="showS('db',this)">🗄️ Databases</button>
+    <button class="stab" onclick="showS('dq',this)">✅ DQ/Testing</button>
+    <button class="stab" onclick="showS('devops',this)">🔧 DevOps</button>
+    <button class="stab" onclick="showS('fmt',this)">📁 Formats</button>
+  </div>
+  <div id="sp-cloud" class="spanel on">
+    <div class="si"><div class="si-ic">🔷</div><div><div class="si-n">Microsoft Fabric</div><div class="si-lv">Production · 2026</div></div></div>
+    <div class="si"><div class="si-ic">⚡</div><div><div class="si-n">Azure Databricks</div><div class="si-lv">Expert · 4+ years</div></div></div>
+    <div class="si"><div class="si-ic">🏭</div><div><div class="si-n">Azure Data Factory</div><div class="si-lv">Expert · 4+ years</div></div></div>
+    <div class="si"><div class="si-ic">🌊</div><div><div class="si-n">Azure Synapse</div><div class="si-lv">Advanced</div></div></div>
+    <div class="si"><div class="si-ic">💾</div><div><div class="si-n">ADLS Gen2</div><div class="si-lv">Expert</div></div></div>
+    <div class="si"><div class="si-ic">🟠</div><div><div class="si-n">AWS Databricks</div><div class="si-lv">Production · 2025</div></div></div>
+    <div class="si"><div class="si-ic">🪣</div><div><div class="si-n">Amazon S3</div><div class="si-lv">Advanced</div></div></div>
+    <div class="si"><div class="si-ic">🟦</div><div><div class="si-n">GCP BigQuery</div><div class="si-lv">Production · 2024</div></div></div>
+    <div class="si"><div class="si-ic">🗂️</div><div><div class="si-n">Google Cloud Storage</div><div class="si-lv">Advanced</div></div></div>
+    <div class="si"><div class="si-ic">🌐</div><div><div class="si-n">OneLake</div><div class="si-lv">Expert · 2026</div></div></div>
+    <div class="si"><div class="si-ic">📊</div><div><div class="si-n">Azure Blob Storage</div><div class="si-lv">Expert</div></div></div>
+    <div class="si"><div class="si-ic">🔑</div><div><div class="si-n">Azure Key Vault</div><div class="si-lv">Proficient</div></div></div>
+  </div>
+  <div id="sp-etl" class="spanel">
+    <div class="si"><div class="si-ic">🏭</div><div><div class="si-n">Azure Data Factory</div><div class="si-lv">Pipelines/Triggers/Datasets</div></div></div>
+    <div class="si"><div class="si-ic">🔷</div><div><div class="si-n">Fabric Pipelines</div><div class="si-lv">Set Variable/Activities</div></div></div>
+    <div class="si"><div class="si-ic">🔵</div><div><div class="si-n">IBM DataStage</div><div class="si-lv">Expert · 5 years IBM</div></div></div>
+    <div class="si"><div class="si-ic">🔀</div><div><div class="si-n">Alteryx Designer</div><div class="si-lv">Migrated → ADF+Databricks</div></div></div>
+    <div class="si"><div class="si-ic">📦</div><div><div class="si-n">SSIS</div><div class="si-lv">Legacy migration</div></div></div>
+    <div class="si"><div class="si-ic">🚀</div><div><div class="si-n">MigXpress</div><div class="si-lv">Specialist · Virgin Australia</div></div></div>
+  </div>
+  <div id="sp-lang" class="spanel">
+    <div class="si"><div class="si-ic">🐍</div><div><div class="si-n">Python</div><div class="si-lv">Expert · Automation/ETL/DQ</div></div></div>
+    <div class="si"><div class="si-ic">⚡</div><div><div class="si-n">PySpark</div><div class="si-lv">Expert · Large-scale ETL</div></div></div>
+    <div class="si"><div class="si-ic">🗄️</div><div><div class="si-n">SQL / T-SQL</div><div class="si-lv">Expert · Complex analytics</div></div></div>
+    <div class="si"><div class="si-ic">🔶</div><div><div class="si-n">PL/SQL (Oracle)</div><div class="si-lv">Advanced · Migrations</div></div></div>
+    <div class="si"><div class="si-ic">✨</div><div><div class="si-n">Spark SQL</div><div class="si-lv">Expert</div></div></div>
+    <div class="si"><div class="si-ic">📡</div><div><div class="si-n">Impala SQL / HiveQL</div><div class="si-lv">Proficient</div></div></div>
+  </div>
+  <div id="sp-db" class="spanel">
+    <div class="si"><div class="si-ic">🔴</div><div><div class="si-n">Oracle 10g–12c</div><div class="si-lv">Expert · PL/SQL</div></div></div>
+    <div class="si"><div class="si-ic">🔵</div><div><div class="si-n">SQL Server 2012–2019</div><div class="si-lv">Expert · T-SQL</div></div></div>
+    <div class="si"><div class="si-ic">🟢</div><div><div class="si-n">Greenplum</div><div class="si-lv">Expert · Migration source</div></div></div>
+    <div class="si"><div class="si-ic">🟡</div><div><div class="si-n">Teradata</div><div class="si-lv">Proficient</div></div></div>
+    <div class="si"><div class="si-ic">⬛</div><div><div class="si-n">IBM DB2</div><div class="si-lv">Proficient</div></div></div>
+    <div class="si"><div class="si-ic">🔷</div><div><div class="si-n">Azure SQL Database</div><div class="si-lv">Advanced</div></div></div>
+    <div class="si"><div class="si-ic">🟦</div><div><div class="si-n">GCP BigQuery</div><div class="si-lv">Advanced</div></div></div>
+    <div class="si"><div class="si-ic">💎</div><div><div class="si-n">Delta Lake</div><div class="si-lv">Expert</div></div></div>
+  </div>
+  <div id="sp-dq" class="spanel">
+    <div class="si"><div class="si-ic">🎛️</div><div><div class="si-n">Control-Table DQ Engine</div><div class="si-lv">Custom built · MPI Insurance</div></div></div>
+    <div class="si"><div class="si-ic">🧪</div><div><div class="si-n">PyTest Automation</div><div class="si-lv">Schema/Count/Rule validation</div></div></div>
+    <div class="si"><div class="si-ic">📋</div><div><div class="si-n">Audit Log Tables</div><div class="si-lv">Full pipeline observability</div></div></div>
+    <div class="si"><div class="si-ic">⚖️</div><div><div class="si-n">Reconciliation Frameworks</div><div class="si-lv">Zero data loss guarantee</div></div></div>
+    <div class="si"><div class="si-ic">📊</div><div><div class="si-n">Schema Validation</div><div class="si-lv">Source-to-target mapping</div></div></div>
+    <div class="si"><div class="si-ic">📁</div><div><div class="si-n">Parquet Failure Capture</div><div class="si-lv">Root-cause analysis</div></div></div>
+  </div>
+  <div id="sp-devops" class="spanel">
+    <div class="si"><div class="si-ic">🔧</div><div><div class="si-n">Azure DevOps</div><div class="si-lv">CI/CD · Pull Requests</div></div></div>
+    <div class="si"><div class="si-ic">🌿</div><div><div class="si-n">Git / Bitbucket</div><div class="si-lv">Branch strategy</div></div></div>
+    <div class="si"><div class="si-ic">📋</div><div><div class="si-n">Jira / Confluence</div><div class="si-lv">Agile Scrum · Sprints</div></div></div>
+    <div class="si"><div class="si-ic">🎫</div><div><div class="si-n">ServiceNow</div><div class="si-lv">ITIL · Change mgmt</div></div></div>
+    <div class="si"><div class="si-ic">🏃</div><div><div class="si-n">Agile / Scrum</div><div class="si-lv">Sprint planning</div></div></div>
+  </div>
+  <div id="sp-fmt" class="spanel">
+    <div class="si"><div class="si-ic">⚡</div><div><div class="si-n">Parquet</div><div class="si-lv">Preferred analytics format</div></div></div>
+    <div class="si"><div class="si-ic">💎</div><div><div class="si-n">Delta Lake format</div><div class="si-lv">ACID · Time travel</div></div></div>
+    <div class="si"><div class="si-ic">📄</div><div><div class="si-n">JSON (nested/flat)</div><div class="si-lv">REST API ingestion</div></div></div>
+    <div class="si"><div class="si-ic">📊</div><div><div class="si-n">CSV / Excel (XLSX)</div><div class="si-lv">Parameter files · Reports</div></div></div>
+    <div class="si"><div class="si-ic">🗂️</div><div><div class="si-n">XML / ORC / Avro</div><div class="si-lv">Legacy system integration</div></div></div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- METRICS -->
+<section id="metrics"><canvas id="mc-canvas"></canvas>
+<div class="container met-content">
+  <div class="rv"><div class="eyebrow">Market Intelligence</div><h2 class="sec-h">Why Now Is the <span class="hl">Best Time</span><br>to Hire Me</h2><p class="sec-sub">Market data confirms: Senior Data Engineers with Microsoft Fabric + multi-cloud experience are the most sought-after professionals in India's 2026 tech market.</p></div>
+  <div class="met-grid rv">
+    <div class="mg d1"><div class="mg-ic">💰</div><div class="mg-n" data-target="35" data-s="L+">0</div><div class="mg-l">Senior Azure/Fabric Market Rate India 2026</div></div>
+    <div class="mg d2"><div class="mg-ic">📈</div><div class="mg-n" data-target="22" data-s="%">0</div><div class="mg-l">YoY Demand Growth Cloud Data Engineers</div></div>
+    <div class="mg d3"><div class="mg-ic">🎯</div><div class="mg-n" data-target="3">0</div><div class="mg-l">Cloud Platforms in Production Azure · AWS · GCP</div></div>
+    <div class="mg d4"><div class="mg-ic">🏆</div><div class="mg-n" data-target="500" data-s="+">0</div><div class="mg-l">Tables Migrated Zero Data Loss</div></div>
+  </div>
+  <div class="mir rv">
+    <div class="mic">
+      <div class="mic-t">Salary Benchmarks · India 2026</div>
+      <div class="sr"><span class="sr-l">Senior Azure/Fabric (5+ yrs)</span><span class="sr-v">₹23–35 LPA+</span></div>
+      <div class="sr"><span class="sr-l">Databricks Specialist</span><span class="sr-v">₹20–40 LPA</span></div>
+      <div class="sr"><span class="sr-l">Multi-Cloud Data Engineer</span><span class="sr-v">₹25–45 LPA</span></div>
+      <div class="sr"><span class="sr-l">MS Fabric Pioneer (2026)</span><span class="sr-v">₹30–50 LPA+</span></div>
+      <div class="sr"><span class="sr-l">Python Automation Expert</span><span class="sr-v">₹18–30 LPA</span></div>
+    </div>
+    <div class="mic">
+      <div class="mic-t">Top Skills Demand · 2026</div>
+      <div class="dis">
+        <div class="di"><div class="di-n">Microsoft Fabric</div><div class="di-b"><div class="di-f" style="width:0" data-w="96"></div></div><div class="di-p">96%</div></div>
+        <div class="di"><div class="di-n">Databricks / Delta Lake</div><div class="di-b"><div class="di-f" style="width:0" data-w="94"></div></div><div class="di-p">94%</div></div>
+        <div class="di"><div class="di-n">PySpark / Python</div><div class="di-b"><div class="di-f" style="width:0" data-w="92"></div></div><div class="di-p">92%</div></div>
+        <div class="di"><div class="di-n">Multi-Cloud Engineer</div><div class="di-b"><div class="di-f" style="width:0" data-w="89"></div></div><div class="di-p">89%</div></div>
+        <div class="di"><div class="di-n">Medallion Architecture</div><div class="di-b"><div class="di-f" style="width:0" data-w="87"></div></div><div class="di-p">87%</div></div>
+        <div class="di"><div class="di-n">Data Quality Automation</div><div class="di-b"><div class="di-f" style="width:0" data-w="85"></div></div><div class="di-p">85%</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education"><div class="container">
+  <div class="rv"><div class="eyebrow">Education &amp; Credentials</div><h2 class="sec-h">Academic <span class="hl">Foundation</span> &amp;<br>Professional Growth</h2><p class="sec-sub">A unique blend of technology, commerce, and legal education enabling governance, compliance, and regulatory data work that pure engineers struggle with.</p></div>
+  <div class="edu-g">
+    <div class="rvl">
+      <div class="edu-sec-t">Education</div>
+      <div class="edu-items">
+        <div class="educ"><div class="educ-ic">🎓</div><div><h5>B.Com (Computers)</h5><p>Monad University · Commerce + Technology foundation</p><div class="ey">2015 · Undergraduate Degree</div></div></div>
+        <div class="educ"><div class="educ-ic">📚</div><div><h5>Intermediate (12th Grade)</h5><p>Narayana Junior College · Science stream with Computer Science</p><div class="ey">2012</div></div></div>
+        <div class="educ"><div class="educ-ic">🏫</div><div><h5>High School (10th Grade)</h5><p>Z.P.H High School · Foundation in Mathematics &amp; Science</p><div class="ey">2010</div></div></div>
+        <div class="educ"><div class="educ-ic">⚖️</div><div><h5>Legal &amp; Compliance Awareness</h5><p>Legal studies background enabling ESG compliance (HSBC), HIPAA healthcare data, PCI-DSS banking, audit trail design, and data governance frameworks in production.</p><div class="ey">Applied in Production · HSBC ESG, MPI Insurance</div></div></div>
+      </div>
+    </div>
+    <div class="rvr">
+      <div class="edu-sec-t">Certifications &amp; Expertise Areas</div>
+      <div class="cert-g">
+        <div class="certc"><div class="cert-ic">🔷</div><div class="cert-n">Microsoft Fabric Analytics Engineer</div><div class="cert-f">DP-600 Level Expertise</div></div>
+        <div class="certc"><div class="cert-ic">⚡</div><div class="cert-n">Azure Data Engineer</div><div class="cert-f">DP-203 · 4+ yrs Production</div></div>
+        <div class="certc"><div class="cert-ic">🟠</div><div class="cert-n">Databricks Associate</div><div class="cert-f">AWS + Azure Production</div></div>
+        <div class="certc"><div class="cert-ic">🟦</div><div class="cert-n">GCP BigQuery Expert</div><div class="cert-f">ESG Reporting · HSBC</div></div>
+        <div class="certc"><div class="cert-ic">🐍</div><div class="cert-n">Python Data Engineering</div><div class="cert-f">PySpark · Automation · DQ</div></div>
+        <div class="certc"><div class="cert-ic">🏗️</div><div class="cert-n">Medallion Architecture</div><div class="cert-f">Bronze/Silver/Gold Expert</div></div>
+        <div class="certc"><div class="cert-ic">🔵</div><div class="cert-n">IBM DataStage Expert</div><div class="cert-f">5 years · IBM India</div></div>
+        <div class="certc"><div class="cert-ic">🔧</div><div class="cert-n">Azure DevOps &amp; CI/CD</div><div class="cert-f">Production Pipelines</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- WHY HIRE -->
+<section id="why"><div class="container">
+  <div class="rv"><div class="eyebrow">Value Proposition</div><h2 class="sec-h">Why <span class="hl">Recruiters &amp; Leaders</span><br>Choose Omkar</h2><p class="sec-sub">Not just another CV — a track record of delivering at the intersection of engineering excellence, data quality obsession, and cross-cloud versatility.</p></div>
+  <div class="why-g rv">
+    <div class="whc d1"><div class="wh-num">01</div><h4>Zero-Defect Data Delivery</h4><p>Every pipeline shipped with reconciliation frameworks, audit logging, DQ validation, and PyTest automation. Delivered for Virgin Australia, MPI, Costa Coffee, HSBC — zero data loss across all.</p></div>
+    <div class="whc d2"><div class="wh-num">02</div><h4>Microsoft Fabric Pioneer 2026</h4><p>One of India's few engineers with hands-on production Fabric delivery. MPI Insurance Silver layer is live today. NASSCOM confirms Fabric is a top-3 most in-demand skill in 2026.</p></div>
+    <div class="whc d3"><div class="wh-num">03</div><h4>True Multi-Cloud (Not Paper)</h4><p>Azure, AWS, and GCP — all in production, not LinkedIn courses. Virgin Australia (AWS), HSBC (GCP), Costa Coffee &amp; MPI (Azure/Fabric). Real enterprise clients, real workloads.</p></div>
+    <div class="whc d4"><div class="wh-num">04</div><h4>Python at Enterprise Scale</h4><p>Automated 500+ table migrations in a single script invocation. Healthcare, Insurance, Banking automation frameworks. Python as a force-multiplier — not scripts, but systems.</p></div>
+    <div class="whc d5"><div class="wh-num">05</div><h4>Commerce + Legal + Tech</h4><p>B.Com (Computers) + legal awareness enables ESG compliance (HSBC), HIPAA healthcare pipelines, PCI-DSS banking, audit trails that satisfy regulators. Rare in a data engineer.</p></div>
+    <div class="whc d6"><div class="wh-num">06</div><h4>IBM Rigour + Consulting Speed</h4><p>5 years of IBM enterprise governance combined with fast-paced consulting agility. Structured but fast — the perfect combination for any organisation.</p></div>
+  </div>
+</div></section>
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact"><div class="container">
+  <div class="rv"><div class="eyebrow">Connect</div><h2 class="sec-h" style="text-align:center">Let's Build Something <span class="hl">Extraordinary</span></h2><p class="sec-sub" style="margin:0 auto .5rem;text-align:center">Whether you're modernising legacy ETL, building a new data lakehouse, or need Python automation at enterprise scale — let's talk.</p></div>
+  <div class="ccards rv">
+    <div class="ccrd"><div class="cc-ic">📧</div><div class="cc-l">Email</div><div class="cc-v">chittiboina.omkaar@gmail.com</div></div>
+    <div class="ccrd"><div class="cc-ic">📱</div><div class="cc-l">Phone</div><div class="cc-v">+91 79975 10731</div></div>
+    <div class="ccrd"><div class="cc-ic">📍</div><div class="cc-l">Location</div><div class="cc-v">Hyderabad, India</div></div>
+    <div class="ccrd"><div class="cc-ic">💼</div><div class="cc-l">Current</div><div class="cc-v">Coforge · Sr. Engineer – Data</div></div>
+    <div class="ccrd"><div class="cc-ic">🕐</div><div class="cc-l">Availability</div><div class="cc-v">Immediately Available</div></div>
+    <div class="ccrd"><div class="cc-ic">🌐</div><div class="cc-l">Work Mode</div><div class="cc-v">Hybrid / Remote / Onsite</div></div>
+  </div>
+  <div class="rv">
+    <div class="cform">
+      <div class="frow">
+        <input class="finp" placeholder="Your Name" id="fn"/>
+        <input class="finp" placeholder="Your Email" id="fe"/>
+      </div>
+      <input class="finp" placeholder="Subject (e.g. Senior Data Engineer role at XYZ)" id="fs"/>
+      <textarea class="finp fta" placeholder="Tell me about the opportunity..." id="fm"></textarea>
+      <button class="fbtn" onclick="sendMsg()">⚡ Send Message</button>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="fl"><strong>Chittiboina Omkar</strong> · Senior Data Engineer · Hyderabad</div>
+  <ul class="fl-ul"><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="fc">© 2026 · Azure · AWS · GCP · Microsoft Fabric · Databricks · PySpark</div>
+</footer>
+
+<script>
+// ── CURSOR ────────────────────────────
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+document.addEventListener('mousedown',()=>document.body.classList.add('clicking'));
+document.addEventListener('mouseup',()=>document.body.classList.remove('clicking'));
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(ac)})();
+
+// ── LOADER ────────────────────────────
+const msgs=['Loading neural interface...','Connecting cloud systems...','Initialising data pipelines...','Mounting OneLake...','Validating DQ engine...','System ready ✅'];
+let pct=0,mi=0;
+const ldf=document.getElementById('ldfill'),ldp=document.getElementById('ldpct'),ldm=document.getElementById('ldmsg');
+const liv=setInterval(()=>{
+  pct=Math.min(pct+(Math.random()*4+1),100);
+  ldf.style.width=pct+'%';ldp.textContent=Math.floor(pct)+'%';
+  if(pct>mi*18&&mi<msgs.length)ldm.textContent=msgs[mi++];
+  if(pct>=100){clearInterval(liv);setTimeout(()=>{document.getElementById('loader').classList.add('gone');initCounters();initBars();},400)}
+},40);
+
+// ── STARS CANVAS ─────────────────────
+const cs=document.getElementById('c-stars'),xs=cs.getContext('2d');
+let W,H,stars=[];
+function rsz(){W=cs.width=window.innerWidth;H=cs.height=window.innerHeight}
+rsz();window.addEventListener('resize',rsz);
+class Star{constructor(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.1+.1;this.vx=(Math.random()-.5)*.1;this.vy=(Math.random()-.5)*.1;this.a=Math.random();this.da=.003+Math.random()*.004}}
+for(let i=0;i<200;i++)stars.push(new Star());
+function dStar(){
+  xs.clearRect(0,0,W,H);
+  const g=xs.createRadialGradient(W*.4,H*.3,0,W*.5,H*.5,Math.max(W,H)*.85);
+  g.addColorStop(0,'rgba(0,18,38,.9)');g.addColorStop(.5,'rgba(0,8,22,.95)');g.addColorStop(1,'rgba(2,6,9,1)');
+  xs.fillStyle=g;xs.fillRect(0,0,W,H);
+  stars.forEach(s=>{s.x=(s.x+s.vx+W)%W;s.y=(s.y+s.vy+H)%H;s.a+=s.da;const a=.08+.22*Math.abs(Math.sin(s.a));xs.beginPath();xs.arc(s.x,s.y,s.r,0,Math.PI*2);xs.fillStyle=`rgba(0,229,255,${a})`;xs.fill()});
+  requestAnimationFrame(dStar);
+}
+dStar();
+
+// ── NEURAL CANVAS ─────────────────────
+const cn=document.getElementById('c-neural'),xn=cn.getContext('2d');
+let nW,nH,nodes=[];
+function rszN(){nW=cn.width=window.innerWidth;nH=cn.height=window.innerHeight}
+rszN();window.addEventListener('resize',rszN);
+class Node{constructor(){this.x=Math.random()*nW;this.y=Math.random()*nH;this.vx=(Math.random()-.5)*.28;this.vy=(Math.random()-.5)*.28;this.r=Math.random()*2+.7;this.p=Math.random()*Math.PI*2;this.dp=.014+Math.random()*.01}}
+for(let i=0;i<65;i++)nodes.push(new Node());
+function dNeural(){
+  xn.clearRect(0,0,nW,nH);
+  nodes.forEach(n=>{n.x=(n.x+n.vx+nW)%nW;n.y=(n.y+n.vy+nH)%nH;n.p+=n.dp});
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<165){xn.strokeStyle=`rgba(0,229,255,${(1-d/165)*.38})`;xn.lineWidth=.65;xn.beginPath();xn.moveTo(nodes[i].x,nodes[i].y);xn.lineTo(nodes[j].x,nodes[j].y);xn.stroke()}
+  }
+  nodes.forEach(n=>{xn.beginPath();xn.arc(n.x,n.y,n.r,0,Math.PI*2);xn.fillStyle=`rgba(0,229,255,${.3+.25*Math.sin(n.p)})`;xn.fill()});
+  requestAnimationFrame(dNeural);
+}
+dNeural();
+
+// ── GRID CANVAS ───────────────────────
+const cg=document.getElementById('c-grid'),xg=cg.getContext('2d');
+function rszG(){cg.width=window.innerWidth;cg.height=window.innerHeight;xg.clearRect(0,0,cg.width,cg.height);xg.strokeStyle='rgba(0,229,255,1)';xg.lineWidth=.8;for(let x=0;x<cg.width;x+=60){xg.beginPath();xg.moveTo(x,0);xg.lineTo(x,cg.height);xg.stroke()}for(let y=0;y<cg.height;y+=60){xg.beginPath();xg.moveTo(0,y);xg.lineTo(cg.width,y);xg.stroke()}}
+rszG();window.addEventListener('resize',rszG);
+
+// ── MATRIX RAIN ───────────────────────
+const mcv=document.getElementById('mc-canvas');
+if(mcv){
+  const mx2=mcv.getContext('2d');let mW,mH,drops=[];
+  function rszM(){mW=mcv.width=mcv.parentElement.offsetWidth;mH=mcv.height=mcv.parentElement.offsetHeight;drops=[];const c=Math.floor(mW/16);for(let i=0;i<c;i++)drops.push(Math.random()*mH/14|0)}
+  rszM();window.addEventListener('resize',rszM);
+  const chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ∑∆πSQL{}[]<>';
+  setInterval(()=>{mx2.fillStyle='rgba(0,6,15,.06)';mx2.fillRect(0,0,mW,mH);mx2.fillStyle='rgba(0,229,255,.5)';mx2.font='11px JetBrains Mono,monospace';drops.forEach((d,i)=>{mx2.fillText(chars[Math.random()*chars.length|0],i*16,d*14);drops[i]=(d*14>mH&&Math.random()>.97)?0:d+1})},65);
+}
+
+// ── TYPEWRITER ────────────────────────
+const roles=['Senior Data Engineer','Microsoft Fabric Architect','Cloud Lakehouse Engineer','Python Automation Expert','ETL/ELT Specialist','Multi-Cloud Platform Builder','Data Quality Evangelist','Healthcare Data Engineer','Insurance Analytics Expert'];
+let ri=0,ci=0,del=false;
+const tel=document.getElementById('tw');
+function tw(){const t=roles[ri];tel.textContent=del?t.slice(0,ci--):t.slice(0,ci++);if(!del&&ci>t.length){del=true;setTimeout(tw,1800);return}if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0}setTimeout(tw,del?40:75)}
+setTimeout(tw,3200);
+
+// ── COUNTERS ─────────────────────────
+function animC(el){
+  const tgt=parseInt(el.dataset.target),suf=el.dataset.s||'';
+  const sup=el.querySelector('sup');const supH=sup?`<sup>${sup.textContent}</sup>`:'';
+  let c=0,step=Math.max(1,Math.ceil(tgt/55));
+  const iv=setInterval(()=>{c=Math.min(c+step,tgt);el.innerHTML=c+suf+supH;if(c>=tgt)clearInterval(iv)},26);
+}
+function initCounters(){
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animC(e.target);ob.unobserve(e.target)}})},{threshold:.5});
+  document.querySelectorAll('[data-target]').forEach(el=>ob.observe(el));
+}
+
+// ── SKILL BARS ────────────────────────
+function initBars(){
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.sb-f').forEach(f=>{const w=f.dataset.w;setTimeout(()=>f.style.width=w+'%',50)});ob.unobserve(e.target)}})},{threshold:.3});
+  document.querySelectorAll('.sbars').forEach(el=>ob.observe(el));
+  const ob2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.di-f').forEach(f=>{const w=f.dataset.w;f.style.transition='width 1.6s ease';setTimeout(()=>f.style.width=w+'%',100)});ob2.unobserve(e.target)}})},{threshold:.3});
+  document.querySelectorAll('.dis').forEach(el=>ob2.observe(el));
+}
+
+// ── SCROLL REVEAL ─────────────────────
+const rOb=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.07});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>rOb.observe(el));
+
+// ── NAV + PROGRESS ────────────────────
+const prog=document.getElementById('prog'),navEl=document.getElementById('nav');
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-ul a');
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  prog.style.width=p+'%';
+  if(window.scrollY>55)navEl.classList.add('scrolled');else navEl.classList.remove('scrolled');
+  let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  navAs.forEach(a=>{a.getAttribute('href')==='#'+cur?a.classList.add('active'):a.classList.remove('active')});
+},{passive:true});
+
+// ── EXP TABS ─────────────────────────
+function showExp(id,btn){
+  document.querySelectorAll('.exp-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.exp-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ep-'+id).classList.add('active');
+}
+
+// ── PROJECT FILTER ────────────────────
+function filterP(tag,btn){
+  document.querySelectorAll('.pfb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.pjc').forEach(c=>{
+    c.style.display=(tag==='all'||c.dataset.t.includes(tag))?'':'none';
+  });
+}
+
+// ── STACK TABS ────────────────────────
+function showS(id,btn){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');document.getElementById('sp-'+id).classList.add('on');
+}
+
+// ── 3D TILT ───────────────────────────
+document.querySelectorAll('.pjc,.skc,.mg,.whc,.ccrd,.certc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-5px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`;
+    card.style.transition='transform .05s ease';
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.transition='all .35s ease'});
+});
+
+// ── CONTACT FORM ─────────────────────
+function sendMsg(){
+  const n=document.getElementById('fn').value,e=document.getElementById('fe').value;
+  const s=document.getElementById('fs').value,m=document.getElementById('fm').value;
+  const btn=event.currentTarget;
+  btn.textContent='✅ Redirecting to email...';btn.disabled=true;
+  setTimeout(()=>{
+    window.location.href=`mailto:chittiboina.omkaar@gmail.com?subject=${encodeURIComponent(s||'Opportunity for Chittiboina Omkar')}&body=${encodeURIComponent(`Hi Omkar,\n\n${m}\n\nFrom: ${n}\nEmail: ${e}`)}`;
+    setTimeout(()=>{btn.textContent='⚡ Send Message';btn.disabled=false},2000);
+  },800);
+}
+
+// ── PARALLAX ─────────────────────────
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  document.querySelectorAll('.horb').forEach((o,i)=>{o.style.transform=`translateY(${y*(i*.08+.04)}px)`});
+},{passive:true});
+
+// ── FLOATING LABELS ───────────────────
+['SQL','{}','∑','⚡','∆','🐍','λ','→'].forEach((l,i)=>{
+  const d=document.createElement('div');d.className='flt';d.textContent=l;
+  d.style.cssText=`left:${8+i*12}%;font-size:${55+Math.random()*45}px;animation-delay:${i*2.8}s;animation-duration:${18+i*2.5}s`;
+  document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
